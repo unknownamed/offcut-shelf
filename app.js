@@ -12,7 +12,7 @@ function draw(s,c){
 function render(){
   $("sheets").replaceChildren();$("metrics").replaceChildren();$("missing").textContent="";last=null;$("export").disabled=true;
   try{
-    const stock=parseRows($("stock").value,false), orders=parseRows($("orders").value,true),virgin={w:Number($("width").value),h:Number($("height").value)},kerf=Number($("gap").value),rotate=$("rotate").checked;
+    const stock=parseRows($("stock").value,false), orders=parseRows($("orders").value,true),virgin={w:$("width").valueAsNumber,h:$("height").valueAsNumber},kerf=$("gap").valueAsNumber,rotate=$("rotate").checked;
     if(!orders.length||orders.reduce((n,p)=>n+p.q,0)>150||stock.length>100)throw Error("Enter 1–150 requested parts and at most 100 offcuts.");
     if(![virgin.w,virgin.h].every(n=>Number.isInteger(n)&&n>0&&n<=10000)||!Number.isInteger(kerf)||kerf<0||kerf>20)throw Error("Check new-sheet dimensions (1–10,000 mm) and gap (0–20 mm).");
     const plan=pack(stock,orders,virgin,kerf,rotate),base=pack([],orders,virgin,kerf,rotate);
